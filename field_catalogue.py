@@ -182,22 +182,50 @@ CAREERS = [{'career': 'Software Developer',
   'activity': 'Create a drawing for a simple component and write a simulated test brief.'}]
 
 FIELD_CAREERS = {
-    'Computing and technology': ['Software Developer','Data Analyst','UX Research Assistant'],
-    'Business and economics': ['Business Analyst','Financial Analysis Assistant','Human Resources Assistant','Project Coordinator'],
-    'Engineering': ['Engineering Project Assistant','Engineering Design Assistant'],
-    'Fashion and textiles': ['Fashion Design Assistant','Pattern Cutting Assistant','Fashion Visual Merchandising Assistant'],
-    'Art and design': ['Content Designer','UX Research Assistant'],
+    'Computing and technology': [
+        'Software Developer',
+        'Data Analyst',
+        'UX Research Assistant',
+    ],
+    'Business and economics': [
+        'Business Analyst',
+        'Financial Analysis Assistant',
+        'Human Resources Assistant',
+        'Project Coordinator',
+    ],
+    'Engineering': [
+        'Engineering Project Assistant',
+        'Engineering Design Assistant',
+    ],
+    'Fashion and textiles': [
+        'Fashion Design Assistant',
+        'Pattern Cutting Assistant',
+        'Fashion Visual Merchandising Assistant',
+    ],
+    'Art and design': [
+        'Content Designer',
+        'UX Research Assistant',
+    ],
     'Architecture and built environment': [],
-    'Media and communications': ['Digital Marketing Assistant','Content Designer'],
+    'Media and communications': [
+        'Digital Marketing Assistant',
+        'Content Designer',
+    ],
     'Law': ['Legal Operations Assistant'],
-    'Psychology': ['Research Assistant','UX Research Assistant'],
+    'Psychology': [
+        'Research Assistant',
+        'UX Research Assistant',
+    ],
     'Hospitality and tourism': ['Events and Tourism Assistant'],
     'Sport and exercise sciences': ['Sport Programme Assistant'],
     'Environmental sciences': ['Sustainability Project Assistant'],
     'Arts and humanities': ['Content Designer'],
     'Social sciences': ['Research Assistant'],
     'Natural sciences': ['Research Assistant'],
-    'Education': ['Education Programme Assistant','Teaching Assistant'],
+    'Education': [
+        'Education Programme Assistant',
+        'Teaching Assistant',
+    ],
     'Health and life sciences': ['Research Assistant'],
     'Other / interdisciplinary': [],
 }

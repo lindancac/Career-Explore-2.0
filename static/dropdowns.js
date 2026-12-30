@@ -92,7 +92,17 @@
         if (event.key === 'Escape') { close(); return; }
         if (list.hidden) { open(); return; }
         if (event.key === 'Enter' || event.key === ' ') { choose(active); return; }
-        highlight(event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : active + (event.key === 'ArrowDown' ? 1 : -1));
+                let nextIndex;
+
+        if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = options.length - 1;
+        } else {
+          nextIndex = active + (event.key === 'ArrowDown' ? 1 : -1);
+        }
+
+        highlight(nextIndex);
       } else if (event.key === 'Tab') close();
       else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault();

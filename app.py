@@ -1,11 +1,22 @@
 from flask import Flask, render_template, request
-from model import FEATURES, KEYS, EDUCATION, SUBJECTS, SKILL_GUIDES, subject_questions, field_careers, model
+
+from model import (
+    FEATURES,
+    KEYS,
+    EDUCATION,
+    SUBJECTS,
+    SKILL_GUIDES,
+    subject_questions,
+    field_careers,
+    model,
+)
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 32 * 1024
 
 
 def profile_form(error=None, status=200):
+    """Render the profile questionnaire with current form values."""
     groups = {}
     for key, label, group in FEATURES:
         groups.setdefault(group, []).append((key, label))
@@ -55,7 +66,11 @@ def recommend():
     status = 200
     if request.path == '/compare':
         names = {r['career'] for r in results}
-        if not 2 <= len(selected) <= 3 or len(set(selected)) != len(selected) or any(name not in names for name in selected):
+        if (
+            not 2 <= len(selected) <= 3
+            or len(set(selected)) != len(selected)
+            or any(name not in names for name in selected)
+        ):
             comparison_error = 'Choose two or three different careers from your results to compare.'
             status = 400
         else:

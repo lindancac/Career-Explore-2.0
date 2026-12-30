@@ -18,7 +18,8 @@
     document.querySelectorAll('[data-question-group]').forEach(group => {
       group.hidden = !Array.from(group.querySelectorAll('[data-question]')).some(row => !row.hidden);
     });
-    document.getElementById('recommend-button').disabled = keys.size === 0;
+    const recommendButton = document.getElementById('recommend-button');
+recommendButton.disabled = keys.size === 0;
     document.getElementById('subject-question-note').textContent = !subject.value
       ? 'Choose a career field to load its skills and interests.'
       : keys.size

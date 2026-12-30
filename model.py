@@ -5,6 +5,10 @@ Scores measure alignment with these profiles, not employment probabilities.
 """
 from field_catalogue import CAREERS, FIELD_CAREERS, ROLE_REFERENCES
 from questionnaire_data import EXTRA_FEATURES, EXTRA_GUIDES
+SKILL_WEIGHT = 0.70
+INTEREST_WEIGHT = 0.30
+MIN_GAP_FACTOR = 0.50
+GAP_ALIGNMENT_WEIGHT = 0.50
 
 FEATURES = [
     ('programming', 'Programming', 'Technical skills'),
@@ -84,12 +88,11 @@ class CareerModel:
             interest_score = 100 * sum(i['value'] for i in interests) / (5*len(interests))
             # Field is a hard constraint, never a score bonus.
             # Education describes study stage; it is not a proxy for capability.
-            base_score = .70*skill_score + .30*interest_score
+            base_score = SKILL_WEIGHT * skill_score + INTEREST_WEIGHT * interest_score
             weakest_alignment = min(min(values[k]/t, 1) for k, t in career['skills'].items())
-            gap_factor = .5 + .5 * weakest_alignment
+            gap_factor = MIN_GAP_FACTOR + GAP_ALIGNMENT_WEIGHT * weakest_alignment
             score = base_score * gap_factor
             weakest = [s for s in skills if min(s['value']/s['target'], 1) == weakest_alignment]
-
             results.append(dict(**{k: v for k, v in career.items() if k != 'skills'}, score=round(score, 1), skill_score=round(skill_score, 1),
                                 interest_score=round(interest_score, 1),
                                 base_score=round(base_score, 1), readiness_factor=round(weakest_alignment * 100, 1), gap_factor=round(gap_factor * 100, 1),

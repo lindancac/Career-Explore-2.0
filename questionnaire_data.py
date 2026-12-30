@@ -35,6 +35,17 @@ INTEREST_ITEMS = [
     ('int_environment', 'Investigating environmental problems'),
     ('int_sport', 'Organising sport and recreation activities'),
 ]
-EXTRA_FEATURES = [(k, label, 'Technical skills') for k, label, *_ in TECHNICAL_ITEMS]
-EXTRA_FEATURES += [(k, label, 'Career interests') for k, label in INTEREST_ITEMS]
-EXTRA_GUIDES = {k: tuple(examples) for k, label, *examples in TECHNICAL_ITEMS}
+EXTRA_FEATURES = [
+    (key, label, 'Technical skills')
+    for key, label, *_ in TECHNICAL_ITEMS
+]
+
+EXTRA_FEATURES += [
+    (key, label, 'Career interests')
+    for key, label in INTEREST_ITEMS
+]
+
+EXTRA_GUIDES = {
+    key: tuple(examples)
+    for key, label, *examples in TECHNICAL_ITEMS
+}

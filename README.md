@@ -51,3 +51,26 @@ Accessibility measures include labelled controls, keyboard navigation, visible f
 - `docs/dissertation-plan.md`: study planning, source register and validation limitations.
 
 Run `python3 -m unittest discover -s tests -v`. Checks cover strict field boundaries, all field question sets, tampered submissions, missing/unknown answers, score behaviour and comparison isolation. They establish software behaviour, not occupational accuracy or psychometric reliability. Browser, keyboard and screen-reader checks remain necessary before participant deployment.
+
+## Development Environment
+
+- Python: 3.14.3
+- Flask: 3.1.3
+- Development editor: Visual Studio Code
+- Testing framework: Python unittest
+
+## Online Application
+
+https://career-explore-2-0.onrender.com
+
+## Automated Testing
+
+Run the automated test suite using:
+
+    python3 -m unittest discover -s tests -v
+
+The original test suite contained 13 functional tests.
+Three additional regression tests were introduced to
+verify recommendation scoring consistency.
+
+The updated local test suite contains 16 tests.

@@ -574,3 +574,286 @@ button:disabled {
     opacity: .55;
     cursor: not-allowed
 }
+
+/* UX-01: Improved skill-rating guidance */
+
+.rating-guidance {
+    background: #f4f8f6;
+    border: 1px solid #d5e4de;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.rating-guidance-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+    color: #1d594b;
+}
+
+.rating-scale {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+
+.rating-scale li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #dce7e2;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.rating-scale li strong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background: #e3efea;
+    color: #1d594b;
+    border-radius: 6px;
+}
+
+.rating-uncertainty {
+    border-left: 3px solid #1d594b;
+    padding: 10px 12px;
+    background: #eaf3ef;
+    border-radius: 4px;
+}
+
+.rating-uncertainty .note {
+    margin: 6px 0 0;
+}
+
+@media (max-width: 480px) {
+    .rating-scale {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Hide navigation buttons when they are not required */
+
+#continue-button[hidden],
+#recommend-button[hidden] {
+    display: none !important;
+}
+
+/* UX-02: Recommendation score visualisation */
+
+.score-breakdown {
+    background: #f4f8f6;
+    border: 1px solid #d5e4de;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0 20px;
+}
+
+.score-breakdown-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1d594b;
+    margin: 0 0 20px;
+}
+
+.score-component {
+    margin-bottom: 18px;
+}
+
+.score-component-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.score-component-heading strong:last-child {
+    flex-shrink: 0;
+}
+
+.score-component-track {
+    height: 10px;
+    background: #e0e8e4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.score-component-fill {
+    display: block;
+    height: 100%;
+    border-radius: 20px;
+}
+
+.score-fill-skill {
+    background: #206b59;
+}
+
+.score-fill-interest {
+    background: #608cad;
+}
+
+.score-fill-base {
+    background: #448e7b;
+}
+
+.score-fill-gap {
+    background: #ba8a38;
+}
+
+.score-component .note {
+    margin: 5px 0 0;
+}
+
+.score-calculation {
+    background: #e3efea;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.score-calculation-value {
+    display: block;
+    font-size: 1.4rem;
+    color: #1d594b;
+    margin: 8px 0;
+}
+
+.score-calculation .note {
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .score-breakdown {
+        padding: 14px;
+    }
+
+    .score-calculation-value {
+        font-size: 1.2rem;
+    }
+}
+
+/* UX-03: Strength and skill-gap presentation */
+
+.development-summary {
+    margin: 24px 0;
+}
+
+.development-summary h3 {
+    margin-bottom: 16px;
+}
+
+.development-card {
+    border: 1px solid;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.development-card h4 {
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+}
+
+.development-strengths {
+    background: #edf6f0;
+    border-color: #cfe4d5;
+}
+
+.development-strengths h4 {
+    color: #206b59;
+}
+
+.development-gaps {
+    background: #fff7e9;
+    border-color: #eadcc0;
+}
+
+.development-gaps h4 {
+    color: #926419;
+}
+
+.development-item {
+    padding: 12px 0;
+}
+
+.development-item + .development-item {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.development-item-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.development-badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 5px 10px;
+}
+
+.badge-strength {
+    background: #dceee1;
+    color: #1d594b;
+}
+
+.badge-gap {
+    background: #f6e6c9;
+    color: #795719;
+}
+
+.development-item .note {
+    margin: 6px 0;
+}
+
+.development-rating {
+    margin-top: 12px;
+}
+
+.development-rating-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.85rem;
+    margin: 8px 0 5px;
+}
+
+.development-track {
+    height: 8px;
+    background: #e6e3d9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.development-current,
+.development-target {
+    display: block;
+    height: 100%;
+    border-radius: 20px;
+}
+
+.development-current {
+    background: #ba8a38;
+}
+
+.development-target {
+    background: #206b59;
+}
+
+@media (max-width: 480px) {
+    .development-card {
+        padding: 14px;
+    }
+}

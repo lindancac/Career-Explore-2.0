@@ -12,13 +12,84 @@
 <label for="subject">Career field to explore</label>
 <select id="subject" name="subject" required><option value="">Choose your career field</option>{% for item in subjects %}<option {% if values.get('subject') == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
 <p class="note">Choose the field you want to explore, which may differ from your degree subject. Your questions and results will stay within this field.</p>
-<p id="subject-question-note" class="note" role="status">Choose a career field to load its skills and interests.</p>
+
+<p id="subject-question-note" class="note" role="status">
+    Choose your education level and career field to continue.
+</p>
+
+<button id="continue-button" type="button" hidden disabled>
+    Continue to skills →
+</button>
+
 <noscript><p>After choosing a field, update the questions before completing your ratings.</p>
 <button type="submit" class="secondary" formnovalidate formaction="{{ url_for('edit') }}">Update field questions</button></noscript>
 </fieldset>
 {% for group, items in groups.items() %}
 <fieldset data-question-group><legend>{{ loop.index + 1 }}. {{ group }}</legend>
-<p class="note">{% if group == 'Career interests' %}Rate how much you would enjoy these activities, regardless of your experience. 0 = no interest · 1 = slight · 2 = some · 3 = moderate · 4 = high · 5 = very high{% else %}0 = no experience · 1 = beginner · 2 = basic · 3 = intermediate · 4 = advanced · 5 = highly proficient. Use examples from study, work or everyday life. Choose “Not sure / not assessed” if you cannot assess a skill; it is different from no experience.{% endif %}</p>
+{% set is_interest = group == 'Career interests' %}
+
+<div class="rating-guidance">
+
+    {% if is_interest %}
+    <p class="rating-guidance-title">How to rate your interests</p>
+    <p class="note">
+        Rate how much you would enjoy these activities,
+        regardless of your current skills or experience.
+    </p>
+
+    {% set scale_labels = [
+        'No interest',
+        'Slight interest',
+        'Some interest',
+        'Moderate interest',
+        'High interest',
+        'Very high interest'
+    ] %}
+
+    {% else %}
+    <p class="rating-guidance-title">How to rate your skills</p>
+    <p class="note">
+        Choose the level that best reflects your current ability.
+        Use examples from study, work or everyday life.
+    </p>
+
+    {% set scale_labels = [
+        'No experience',
+        'Beginner',
+        'Basic',
+        'Intermediate',
+        'Advanced',
+        'Highly proficient'
+    ] %}
+    {% endif %}
+
+    <ul class="rating-scale">
+        {% for description in scale_labels %}
+        <li>
+            <strong>{{ loop.index0 }}</strong>
+            <span>{{ description }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="rating-uncertainty">
+        <strong>Not sure / not assessed</strong>
+
+        {% if is_interest %}
+        <p class="note">
+            Choose this option if you are unsure about your
+            interest in an activity. This is different from
+            0 (no interest).
+        </p>
+        {% else %}
+        <p class="note">
+            Choose this option if you cannot confidently assess
+            your skill. This is different from 0 (no experience).
+        </p>
+        {% endif %}
+
+    </div>
+</div>
 {% for key, label in items %}
 <div class="row" data-question="{{ key }}" {% if key not in active_keys %}hidden{% endif %}><label for="{{ key }}">{{ label }}</label>
 {% set rating_labels = ['No interest', 'Slight interest', 'Some interest', 'Moderate interest', 'High interest', 'Very high interest'] if group == 'Career interests' else ['No experience', 'Beginner', 'Basic', 'Intermediate', 'Advanced', 'Highly proficient'] %}

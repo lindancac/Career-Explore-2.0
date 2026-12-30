@@ -34,9 +34,160 @@
 <div class="meter" role="img" aria-label="Overall match {{ r.score }} percent"><span style="width: {{ r.score }}%"></span></div>
 <p>{{ r.description }}</p><p><b>{{ "Development option — skill building needed" if r.developing else "Meets the listed example skill targets" }}</b></p>
 <h3>Why this appears in your results</h3>
+
+<div class="score-breakdown">
+
+    <p class="score-breakdown-title">
+        How your matching score is calculated
+    </p>
+
+    {% set score_components = [
+        ('Skill alignment', r.skill_score,
+         '70% weighting', 'skill'),
+
+        ('Interest alignment', r.interest_score,
+         '30% weighting', 'interest'),
+
+        ('Weighted base score', r.base_score,
+         'Combined skill and interest alignment', 'base'),
+
+        ('Weakest-skill adjustment factor', r.gap_factor,
+         'Multiplier reflecting the lowest skill alignment', 'gap')
+    ] %}
+
+    {% for label, value, explanation, category in score_components %}
+    <div class="score-component">
+
+        <div class="score-component-heading">
+            <strong>{{ label }}</strong>
+            <strong>{{ value }}%</strong>
+        </div>
+
+        <div class="score-component-track" aria-hidden="true">
+            <span class="score-component-fill score-fill-{{ category }}"
+                  style="width: {{ value }}%"></span>
+        </div>
+
+        <p class="note">{{ explanation }}</p>
+
+    </div>
+    {% endfor %}
+
+    <div class="score-calculation">
+        <p class="note">Final matching score</p>
+
+        <strong class="score-calculation-value">
+            {{ r.base_score }}% × {{ r.gap_factor }}%
+            ≈ {{ r.score }}%
+        </strong>
+
+        <p class="note">
+            Displayed values are rounded. The score represents
+            alignment with an illustrative career profile,
+            not a probability of employment.
+        </p>
+    </div>
+
+</div>
+
 <p>Your skill alignment is {{ r.skill_score }}% and interest alignment is {{ r.interest_score }}%. This role belongs to your selected {{ subject }} career field.</p>
 <p>The weighted base score is {{ r.base_score }}%. Your lowest skill alignment is {{ r.readiness_factor }}% ({% for skill in r.weakest %}{{ skill.label }}: {{ skill.value }}/{{ skill.target }}{% if not loop.last %}, {% endif %}{% endfor %}); the gap multiplier is {{ r.gap_factor }}%, giving the displayed {{ r.score }}% match. This is not a job-readiness assessment.</p>
 {% if r.strengths %}<p>You meet the example skill targets for {% for s in r.strengths %}{{ s.label|lower }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+
+<div class="development-summary">
+
+    <h3>Your strengths and development areas</h3>
+
+    <div class="development-card development-strengths">
+
+        <h4>Strengths — example targets met</h4>
+
+        {% for s in r.strengths %}
+        <div class="development-item">
+
+            <div class="development-item-heading">
+                <strong>{{ s.label }}</strong>
+
+                <span class="development-badge badge-strength">
+                    Target met
+                </span>
+            </div>
+
+            <p class="note">
+                Current: {{ s.value }}/5 · Target: {{ s.target }}/5
+            </p>
+
+        </div>
+        {% else %}
+        <p class="note">
+            None of the listed example skill targets are met yet.
+            Use the development areas below to identify learning
+            opportunities.
+        </p>
+        {% endfor %}
+
+    </div>
+
+    <div class="development-card development-gaps">
+
+        <h4>Areas for development</h4>
+
+        {% for g in r.gaps %}
+        <div class="development-item">
+
+            <div class="development-item-heading">
+                <strong>{{ g.label }}</strong>
+
+                <span class="development-badge badge-gap">
+                    Gap: {{ g.target - g.value }}
+                </span>
+            </div>
+
+            <p class="note">
+                Current: {{ g.value }}/5 · Target: {{ g.target }}/5
+            </p>
+
+            <div class="development-rating">
+
+                <div class="development-rating-label">
+                    <span>Current rating</span>
+                    <span>{{ g.value }}/5</span>
+                </div>
+
+                <div class="development-track" aria-hidden="true">
+                    <span class="development-current"
+                          style="width: {{ g.value * 20 }}%"></span>
+                </div>
+
+                <div class="development-rating-label">
+                    <span>Example target</span>
+                    <span>{{ g.target }}/5</span>
+                </div>
+
+                <div class="development-track" aria-hidden="true">
+                    <span class="development-target"
+                          style="width: {{ g.target * 20 }}%"></span>
+                </div>
+
+            </div>
+
+        </div>
+        {% else %}
+        <p class="note">
+            You meet all the listed skill targets in this
+            example career profile.
+        </p>
+        {% endfor %}
+
+    </div>
+
+    <p class="note">
+        These targets are illustrative role requirements.
+        They are not validated measures of job readiness.
+    </p>
+
+</div>
+
 <details><summary>Skill-match analysis · {{ r.skill_score }}%</summary>
 <table><caption>Your proficiency compared with example role targets</caption><thead><tr><th scope="col">Skill</th><th scope="col">You / 5</th><th scope="col">Target / 5</th></tr></thead><tbody>{% for s in r.skills %}<tr><th scope="row">{{ s.label }}</th><td>{{ s.value }}</td><td>{{ s.target }}</td></tr>{% endfor %}</tbody></table></details>
 <details><summary>Interest-match analysis · {{ r.interest_score }}%</summary><ul>{% for i in r.interest_analysis %}<li>{{ i.label }}: your interest is {{ i.value }}/5.</li>{% endfor %}</ul></details>

@@ -1,5 +1,59 @@
 # Career Explorer Change Log
 
+## 2026-12-30 — Usability-Driven Interface Refinement
+
+### Added
+
+- Structured visual guidance for the 0–5 skill-rating
+  scale.
+- Visual guidance for career interest ratings.
+- Clearer distinction between zero ratings and
+  "Not sure / not assessed".
+- Visual breakdown of recommendation scores, including
+  skill alignment, interest alignment, weighted base
+  score and weakest-skill adjustment factor.
+- Dedicated presentation of strengths and skill gaps.
+- Visual comparison of current skill ratings against
+  illustrative occupational targets.
+
+### Improved
+
+- Questionnaire navigation through an explicit
+  "Continue to skills" button.
+- Conditional visibility of questionnaire sections
+  and the recommendation submission button.
+- Readability and responsive presentation of
+  recommendation results.
+
+### Preserved
+
+- Existing recommendation scoring algorithm.
+- Occupational knowledge base and career profiles.
+- Career field restrictions and input validation.
+- Existing career comparison and profile editing
+  functionality.
+
+### Verification
+
+- All 16 automated tests passed.
+- All 10 manual live application verification
+  checks passed.
+- Successfully deployed to Render.
+
+### Deployment
+
+- Implementation commit: 70686ad
+- Production branch: main
+- Deployment date: 30 December 2026
+- Deployment time: 03:40 AM
+
+### Limitations
+
+No subsequent participant-based usability study
+was conducted. The refinements were technically
+verified but improvements in perceived usability
+have not been empirically established.
+
 ## 26 December 2026 - Code Quality Improvements
 
 ### Added
@@ -43,3 +97,4 @@
 - Completed post-deployment functional verification.
 - Confirmed the expected recommendation scores
   for the three controlled verification scenarios.
+

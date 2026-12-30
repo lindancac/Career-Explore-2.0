@@ -20,9 +20,20 @@ improvements.
 
 ## Revised Version
 
-- Code quality review: Completed
-- Code cleaning: Completed
-- Automated verification: 16/16 tests passed
-- Local backup: Completed
-- GitHub update: Pending
-- Render deployment: Pending
+- Commit ID: 5a4cbea
+- Branch: main
+- Deployment date: 30 December 2026
+- Deployment time: 12:15 AM
+- Hosting platform: Render
+- Deployment method: Auto-Deploy
+- Deployment status: Live
+- Automated local tests: 16/16 passed
+- Online functional verification: Completed
+
+The revised application was successfully deployed
+following code quality improvements and regression
+testing.
+
+The original evaluated source code remains
+accessible through the Git tag
+evaluated-baseline-2026-12-07.

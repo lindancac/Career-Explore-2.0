@@ -65,3 +65,18 @@ correctness, security or accessibility compliance.
 
 The revised version remains local and has not
 been verified in the deployed environment.
+
+## 7. Post-Deployment Verification
+
+Date: 30 December 2026
+
+The revised application was deployed successfully
+to Render using commit 5a4cbea.
+
+Manual post-deployment checks confirmed the
+expected behaviour of the tested application
+functions and controlled recommendation scenarios.
+
+These checks represent developer-led functional
+verification, rather than a further participant-based
+usability study.

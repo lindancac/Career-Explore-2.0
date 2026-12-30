@@ -34,3 +34,12 @@
 ### Deployment Status
 - These improvements were made locally.
 - Deployment of the revised version has not been verified.
+
+## 30 December 2026 - Production Deployment
+
+- Preserved the original evaluated source version.
+- Synchronised the revised source code with GitHub.
+- Successfully deployed commit 5a4cbea to Render.
+- Completed post-deployment functional verification.
+- Confirmed the expected recommendation scores
+  for the three controlled verification scenarios.
